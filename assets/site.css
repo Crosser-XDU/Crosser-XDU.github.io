@@ -67,8 +67,10 @@ h3{font-size:17px}
 .project p{font-size:15px;color:var(--muted);line-height:1.45;margin-top:5px}
 .links{font-size:14px;line-height:1.45;gap:4px 13px;margin-top:7px}
 .links span{color:var(--gold)}
-.paper .thumb,.paper .thumb img{aspect-ratio:5/3}
-.paper .thumb{margin-top:2px}
+.project.paper{grid-template-columns:30% minmax(0,1fr);align-items:center}
+.paper-figure{display:block;padding:3px;background:#fff;border:1px solid #e3e6eb;border-radius:5px;cursor:zoom-in}
+.paper-figure:hover{border-color:#8faec8}
+.paper-figure img{width:100%;height:auto}
 .paper h3{line-height:1.34;text-wrap:pretty}
 .paper p{color:#394450;margin-top:7px}
 .byline{font-size:14px;line-height:1.5;color:var(--muted);margin-top:5px}
@@ -158,8 +160,7 @@ time{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
   .project::after{content:"";display:block;clear:both}
   .thumb{float:right;width:100px;margin:2px 0 10px 12px}
   .project h3{font-size:16.5px}
-  .paper .thumb{width:96px;margin-bottom:8px}
-  .byline{clear:both;padding-top:7px;margin-top:0}
+  .paper-figure{margin:0 auto 14px;max-width:400px}
   .project p{font-size:15px}
   .links{clear:both;padding-top:4px}
   .note-row{align-items:baseline;font-size:15px}

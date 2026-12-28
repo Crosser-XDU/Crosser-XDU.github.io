@@ -17,8 +17,8 @@ layout: default
   {% assign highlighted_name = site.name | prepend: '<strong>' | append: '</strong>' %}
   {% for paper in site.data.papers %}
   <article class="project paper">
-    <a href="{{ paper.links.first.url }}" class="thumb" tabindex="-1" aria-hidden="true">
-      <img src="/assets/{{ paper.image }}" width="180" height="108" alt="">
+    <a href="/assets/{{ paper.image }}" class="paper-figure" target="_blank" rel="noopener" title="Open full-size figure in a new tab">
+      <img src="/assets/{{ paper.image }}" width="{{ paper.width }}" height="{{ paper.height }}" alt="{{ paper.alt | escape }}">
     </a>
     <div>
       <h3><a href="{{ paper.links.first.url }}">{{ paper.title | escape }}</a></h3>
