@@ -8,9 +8,11 @@ section: about
 
 # Qiyu Wu <span lang="zh-CN">吴启宇</span>
 
-I’m a master’s student in the DRL Lab at Tianjin University. My main research interest is post-training large language models. I study how to use comparisons between responses to improve a model’s behavior.
+I’m pursuing a master’s degree in software engineering at [Tianjin University](https://www.tju.edu.cn/), where I’m a member of the DRL Lab. I received my bachelor’s degree in Intelligent Science and Technology from Xidian University.
 
-I’ve implemented [direct preference optimization](https://github.com/Crosser-XDU/DPO_Quant) on a single GPU and built [AUREL-Mem](https://github.com/Crosser-XDU/AUREL-Mem) to retrieve text and images with their sources. My earlier work includes training a [deep Q-network](https://github.com/Crosser-XDU/DQN_Implementation) in Gymnasium.
+I study long-term memory for multimodal agents. What should an agent remember about a photo when it doesn’t yet know what you’ll ask about it? A caption might mention a pair of glasses on a desk but leave out the color of the frames. I explore how compact visual representations can complement text to preserve details like these.
+
+I also study how models can carry information from one conversation to the next through their internal states. In a related project, I led a three-person team that built [AUREL-Mem-Lite](https://github.com/Crosser-XDU/ARUEL-Mem-Lite), a lightweight system for retrieving text and images from past interactions.
 
 I write [technical notes in Chinese](/blog/) on reinforcement learning, online optimization and Bayesian methods.
 

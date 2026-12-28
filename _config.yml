@@ -1,12 +1,12 @@
 title: Qiyu Wu
 name: Qiyu Wu
-description: "Qiyu Wu, a master's student at Tianjin University working on language model post-training and multimodal memory."
+description: "Qiyu Wu is a master’s student at Tianjin University studying long-term memory for multimodal agents."
 url: https://crosser-xdu.github.io
 baseurl: ""
 lang: en
 timezone: Asia/Shanghai
 github_username: Crosser-XDU
-contact_email: wuqy@stu.xidian.edu.cn
+contact_email: wqy123202108@gmail.com
 permalink: /:title/
 markdown: kramdown
 kramdown:
