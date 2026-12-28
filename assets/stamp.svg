@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144" fill="none">
+  <title>Carrying memory between two conversations</title>
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".9" fill="#bed7e6"/></pattern>
+    <path id="layer" d="M76 60 120 38 164 60 120 82Z" stroke-linejoin="round"/>
+    <path id="cell" d="m0 0 11-5.5L22 0 11 5.5Z"/>
+  </defs>
+  <path fill="#e8f2fa" d="M0 0h240v144H0z"/>
+  <path fill="url(#dots)" d="M0 0h240v144H0z"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="#306896" stroke-width="2">
+      <path d="M18 36q0-7 7-7h34q7 0 7 7v19q0 7-7 7H44L31 72V62h-6q-7 0-7-7Z" fill="#fff"/>
+      <path d="M29 41h26M29 50h15" stroke-width="3"/>
+      <path d="M174 86q0-7 7-7h34q7 0 7 7v19q0 7-7 7h-4v10l-13-10h-17q-7 0-7-7Z" fill="#286497"/>
+      <path d="M185 91h25m-25 9h16" stroke="#fff" stroke-width="3"/>
+      <path d="M44 80v6q0 12 12 12h22m-6-6 6 6-6 6M163 48h21q12 0 12 12v8m-6-6 6 6 6-6"/>
+      <use href="#layer" y="32" fill="#4b86b3"/>
+      <use href="#layer" y="16" fill="#8bbadb"/>
+      <use href="#layer" fill="#fff"/>
+    </g>
+    <g stroke="#6092b8" stroke-width="1.25">
+      <path d="m87 54.5 44 22m-33-27.5 44 22m-33-27.5 44 22m0-11-44 22M142 49 98 71m33-27.5-44 22"/>
+      <use href="#cell" x="98" y="60" fill="#6ca6d4"/>
+      <use href="#cell" x="120" y="49" fill="#286497"/>
+      <use href="#cell" x="120" y="60" fill="#eca35c"/>
+      <use href="#cell" x="109" y="65.5" fill="#b4d7ec"/>
+      <use href="#cell" x="131" y="65.5" fill="#6ca6d4"/>
+    </g>
+  </g>
+</svg>

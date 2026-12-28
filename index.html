@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<section class="intro" id="research" aria-labelledby="greeting">
+<section class="intro" aria-labelledby="greeting">
   <div class="portrait">
     <img width="1080" height="1440" src="/assets/avatar.jpg?v=47637c6b" alt="Qiyu Wu hiking in the mountains">
   </div>
@@ -12,15 +12,35 @@ layout: default
     {% include contact.html %}
   </div>
 </section>
-<section class="feature" id="projects" aria-labelledby="work-heading">
+<section class="feature" id="research" aria-labelledby="work-heading">
   <h2 id="work-heading" class="rule">Highlighted Work</h2>
+  {% assign highlighted_name = site.name | prepend: '<strong>' | append: '</strong>' %}
+  {% for paper in site.data.papers %}
+  <article class="project paper">
+    <a href="{{ paper.links.first.url }}" class="thumb" tabindex="-1" aria-hidden="true">
+      <img src="/assets/{{ paper.image }}" width="180" height="108" alt="">
+    </a>
+    <div>
+      <h3><a href="{{ paper.links.first.url }}">{{ paper.title | escape }}</a></h3>
+      <details class="byline">
+        <summary>
+          <span class="short-authors">{{ paper.byline | escape | replace: site.name, highlighted_name }}</span>
+          <span class="full-authors">{{ paper.authors | escape | replace: site.name, highlighted_name }}</span>
+          <span class="author-toggle"><span class="short-authors">All authors</span><span class="full-authors">Fewer authors</span></span>
+        </summary>
+      </details>
+      <p>{{ paper.summary | escape }}</p>
+      <div class="links"><span>{{ paper.venue }}</span>{% for link in paper.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</div>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+<section class="feature" id="projects" aria-labelledby="projects-heading">
+  <h2 id="projects-heading" class="rule">Projects</h2>
   {% for item in site.data.projects %}
   <article class="project">
     <a href="https://github.com/{{ site.github_username }}/{{ item.repo }}" class="thumb" tabindex="-1" aria-hidden="true">
-      <picture>
-        {% if item.image == 'lunar.gif' %}<source media="(prefers-reduced-motion: reduce)" srcset="/assets/lander-chart.png">{% endif %}
-        <img src="/assets/{{ item.image }}" width="180" height="102" alt="{{ item.alt }}" {% if forloop.index > 1 %}loading="lazy"{% endif %}>
-      </picture>
+      <img src="/assets/{{ item.image }}" width="180" height="102" alt="{{ item.alt }}" loading="lazy">
     </a>
     <div>
       <h3><a href="https://github.com/{{ site.github_username }}/{{ item.repo }}">{{ item.title }}</a></h3>
@@ -33,6 +53,6 @@ layout: default
 <section class="writing" aria-labelledby="writing-heading">
   <div class="section-row"><h2 class="rule" id="writing-heading">Selected Writing</h2><a href="/blog/">All posts in Chinese →</a></div>
   {% for post in site.posts %}{% if post.english_title %}
-  <a class="note-row" href="{{ post.url | relative_url }}"><span>{{ post.english_title }}<small lang="zh-CN">{{ post.title }}</small></span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %Y' }}</time></a>
+  <a class="note-row" href="{{ post.url | relative_url }}"><span>{{ post.english_title }}<small lang="zh-CN">{{ post.title | split: '（一）' | join: ' · ' | escape }}</small></span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %Y' }}</time></a>
   {% endif %}{% endfor %}
 </section>

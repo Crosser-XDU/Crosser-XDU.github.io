@@ -1,0 +1,29 @@
+- title: "STAMP: Learning Cross-Session Memory in Native Recurrent States"
+  venue: ICLR 2027
+  image: stamp.svg
+  byline: Zhan Zhuang, Qiyu Wu, Jinyi Liu, …, Kede Ma
+  authors: Zhan Zhuang, Qiyu Wu, Jinyi Liu, Han Luo, Yang Chen, Xiequn Wang, Yan Zheng, Dong Li, Yu Zhang, Jianye Hao, Kede Ma
+  summary: STAMP carries a model’s state from one conversation to the next without increasing the memory it needs to store.
+  links:
+    - { label: OpenReview, url: "https://openreview.net/forum?id=N6ehRHGZfr" }
+
+- title: "Embodied-R1.5: Evolving Physical Intelligence via Embodied Foundation Models"
+  venue: NeurIPS 2026
+  image: embodied-r.svg
+  byline: Yifu Yuan, Yaoting Huang, …, Qiyu Wu, …, Jianye Hao
+  authors: Yifu Yuan, Yaoting Huang, Xianze Yao, Yutong Li, Shuoheng Zhang, Linqi Han, Pengyi Li, Jiangeng Sun, Wenting Jia, Zhao Zhang, Yuhao Liu, Ruihao Liao, Yucheng Hu, Qiyu Wu, Yuxiao Li, Zibin Dong, Fei Ni, Yan Zheng, Shuyang Gu, Yi Ma, Hongyao Tang, Han Hu, Jianye Hao
+  summary: A single model helps a robot plan a task, locate the objects it needs and correct mistakes as it works.
+  links:
+    - { label: arXiv, url: "https://arxiv.org/abs/2606.11324" }
+    - { label: Project, url: "https://embodied-r.github.io/" }
+    - { label: Code, url: "https://github.com/pickxiguapi/Embodied-R1.5" }
+
+- title: "From Chaos to Order: The Atomic Reasoner Framework for Fine-grained Reasoning in Large Language Models"
+  venue: ScalR Workshop at COLM 2025
+  image: atomic-reasoner.svg
+  byline: Jinyi Liu, Yan Zheng, Rong Cheng, Qiyu Wu, …, Jianye Hao
+  authors: Jinyi Liu, Yan Zheng, Rong Cheng, Qiyu Wu, Wei Guo, Fei Ni, Hebin Liang, Yifu Yuan, Hangyu Mao, Fuzheng Zhang, Jianye Hao
+  summary: Atomic Reasoner breaks a problem into small steps and uses each result to decide what to do next.
+  links:
+    - { label: arXiv, url: "https://arxiv.org/abs/2503.15944" }
+    - { label: Workshop, url: "https://scalr-workshop.github.io/" }

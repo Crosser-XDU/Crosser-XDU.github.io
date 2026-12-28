@@ -14,11 +14,3 @@
   repo: DPO_Quant
   more: /技术笔记-从策略梯度到DPO/
   label: Technical notes
-- title: LunarLander with deep Q-learning
-  subject: Reinforcement learning
-  image: lunar.gif
-  alt: A DQN agent steering the lunar lander in Gymnasium
-  description: A deep Q-network learns when to fire its engines to land between two flags in Gymnasium’s LunarLander environment.
-  repo: DQN_Implementation
-  more: /assets/lander-chart.png
-  label: Training curve
