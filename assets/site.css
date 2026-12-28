@@ -44,7 +44,8 @@ h3{font-size:17px}
 .mast nav a:hover,.mast nav [aria-current],.entry h2 a:hover,.project h3 a:hover{color:var(--link)}
 .mast nav [aria-current],.blog-nav [aria-current]{text-decoration:underline;text-underline-offset:6px}
 .intro{padding-top:48px;display:grid;grid-template-columns:1fr 200px;column-gap:62px;align-items:start}
-.portrait{grid-column:2;grid-row:1;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.portrait{grid-column:2;grid-row:1;width:100%;aspect-ratio:1;overflow:hidden;border-radius:50%}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:bottom;transform:scale(2);transform-origin:60% 65%}
 .intro-copy{grid-column:1;grid-row:1;padding-top:14px}
 .intro h1{margin-bottom:16px}
 .intro p{line-height:1.49}
