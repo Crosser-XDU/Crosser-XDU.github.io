@@ -1,50 +1,39 @@
 ---
 layout: default
 ---
-
-<article class="posts">
-  
-  <h1>{{ page.title }}</h1>
-
-  <div clsss="meta">
-    <span class="date">
-      {{ page.date | date: "%Y-%m-%d" }}
-    </span>
-
-    <ul class="tag">
-      {% for tag in page.tags %}
-      <li>
-        <a href="{{ site.url }}{{ site.baseurl }}/tags#{{ tag }}">
-          {{ tag }}
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
-
-  
-
-  <div class="entry">
-    {{ content }}
-  </div>
-
-  {% include disqus.html %}
-  {% include gitalk.html %}
+<article class="post">
+  <a href="/blog/">← 中文博客</a>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% for tag in page.tags %}<a href="/tags/#{{ tag | uri_escape }}">{{ tag }}</a>{% endfor %}</div>
+  <div class="prose{% if page.repeated_heading %} omit-title{% endif %}">{{ content }}</div>
+  {% if page.figure_notes %}
+  <script>
+    const notes = {{ page.figure_notes | jsonify }};
+    document.querySelectorAll('.prose img').forEach((img, i) => {
+      if (!notes[i]) return;
+      const fallback = document.createElement('span');
+      fallback.className = 'figure-note';
+      fallback.textContent = notes[i] + ' ';
+      const link = document.createElement('a');
+      link.textContent = '原图链接 ↗';
+      link.href = img.src;
+      fallback.append(link);
+      img.after(fallback);
+      img.alt = notes[i];
+      const showImage = () => {
+        const ready = img.complete && img.naturalWidth > 0;
+        img.hidden = !ready;
+        fallback.hidden = ready;
+      };
+      img.addEventListener('load', showImage);
+      img.addEventListener('error', showImage);
+      showImage();
+    });
+  </script>
+  {% endif %}
+  <p class="credit">本文为吴启宇原创，转载请先<a href="mailto:{{ site.contact_email }}">联系作者</a>获得授权。</p>
 </article>
-
-<div class="pagination">
-  {% if page.previous.url %}
-    <span class="prev" >
-      <a href="{{ site.url }}{{ site.baseurl }}{{ page.previous.url }}">
-        ← 上一篇
-      </a>
-    </span>
-  {% endif %}
-  {% if page.next.url %}
-    <span class="next" >
-      <a href="{{ site.url }}{{ site.baseurl }}{{ page.next.url }}">
-        下一篇 →
-      </a>
-    </span>
-  {% endif %}
-</div>
+<nav class="neighbors" aria-label="相邻文章">
+  {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title | escape }}</a>{% endif %}
+  {% if page.next %}<a class="newer" href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }} →</a>{% endif %}
+</nav>

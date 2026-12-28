@@ -1,0 +1,43 @@
+---
+layout: default
+lang: zh-CN
+section: blog
+title: 中文博客
+description: 吴启宇的技术笔记，记录大模型后训练、强化学习、在线学习和贝叶斯优化。
+---
+<div class="subpage">
+  <h1>中文博客</h1>
+  {% include blog-nav.html %}
+  <div id="search-box" hidden>
+    <label class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+      <input type="search" placeholder="搜索文章、关键词或标签" aria-label="搜索文章、关键词或标签">
+    </label>
+    <p class="results" role="status"></p>
+  </div>
+  <section class="entries" aria-label="文章列表">
+  {% for post in site.posts %}
+    <article class="entry">
+      <div class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>{% for tag in post.tags %}<a href="/tags/#{{ tag | uri_escape }}">{{ tag }}</a>{% endfor %}</div>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+      <p>{{ post.description | default: post.excerpt | strip_html | truncate: 124 | escape }}</p>
+    </article>
+  {% endfor %}
+  </section>
+</div>
+<script>
+  const search = document.querySelector('#search-box');
+  const entries = [...document.querySelectorAll('.entry')];
+  search.hidden = false;
+  search.querySelector('input').addEventListener('input', event => {
+    const text = event.target.value.trim().toLowerCase();
+    const terms = text.split(/\s+/);
+    let count = 0;
+    entries.forEach(entry => {
+      const content = entry.textContent.toLowerCase();
+      entry.hidden = !terms.every(term => content.includes(term));
+      if (!entry.hidden) count++;
+    });
+    search.querySelector('[role=status]').textContent = !text ? '' : count ? '找到 ' + count + ' 篇文章' : '没有找到匹配的文章，试试其他关键词。';
+  });
+</script>

@@ -1,18 +1,19 @@
 ---
-layout: page
-title: About
+layout: default
 permalink: /about/
+title: Bio
+section: about
 ---
+<section class="subpage bio" markdown="1">
 
-## 关于我
-你好，我是程序员吴启宇。
+# Qiyu Wu <span lang="zh-CN">吴启宇</span>
 
-一名普普通通的计算机学生
+I’m a master’s student in the DRL Lab at Tianjin University. My main research interest is post-training large language models. I study how to use comparisons between responses to improve a model’s behavior.
 
-这是我用来记录与分享技术与生活的网站
+I’ve implemented [direct preference optimization](https://github.com/Crosser-XDU/DPO_Quant) on a single GPU and built [AUREL-Mem](https://github.com/Crosser-XDU/AUREL-Mem) to retrieve text and images with their sources. My earlier work includes training a [deep Q-network](https://github.com/Crosser-XDU/DQN_Implementation) in Gymnasium.
 
+I write [technical notes in Chinese](/blog/) on reinforcement learning, online optimization and Bayesian methods.
 
+{% include contact.html %}
 
-## 版权声明
-
-博客文章是我原创文章，存档于_posts 文件夹下，版权归我所有，转载请与我联系获得授权许可。
+</section>

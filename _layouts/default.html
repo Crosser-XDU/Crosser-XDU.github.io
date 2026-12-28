@@ -1,46 +1,42 @@
-<!DOCTYPE html>
-<html>
-  <script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  tex2jax: {
-    inlineMath: [['$','$'], ['\\(','\\)']],
-    processEscapes: true
-  }
-});
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
-  {% include head.html %}
-  <body>
-    {% include nav.html %}
-
-    {% if page.toc==true %}
-      <aside class="toc">
-        {% include toc.html html=content %}
-      </aside>
-    {% endif %}
-
-    <div id="main" role="main" class="wrapper-content">
-      <div class="container">
-        {{ content }}
-      </div>
-    </div>
-
-    {% include analytics.html %}
-  </body>
-
-  {% if page.toc==true %}
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:image" content="{{ '/assets/avatar.jpg' | absolute_url }}">
+  <link rel="icon" href="/assets/avatar.jpg">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="alternate" type="application/atom+xml" title="Qiyu Wu · Blog" href="/feed.xml">
+  {% if page.math %}
   <script>
-    document.getElementById("main").classList.add("withtoc");
+    window.MathJax = {
+      tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true},
+      svg: {fontCache: 'global'},
+      options: {ignoreHtmlClass: 'skip-math'}
+    };
   </script>
+  <script defer src="/assets/tex-svg.js"></script>
   {% endif %}
-
-  <div class="wrapper-footer-mobile">
-    <footer class="footer">
-      {% include footer.html %}
-    </footer>
-
- <script <script type="text/javascript" async
-  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
-</script>
-
+</head>
+<body>
+  <a class="skip" href="#main">{% if page.lang == 'zh-CN' %}跳转到正文{% else %}Skip to content{% endif %}</a>
+  <header class="mast" lang="en">
+    <a href="/" class="identity"><strong>Qiyu Wu</strong><span>Master’s student, Tianjin University</span></a>
+    <nav aria-label="Main">
+      <a href="/#research">Research</a>
+      <a href="/#projects">Projects</a>
+      <a href="/blog/"{% if page.section == 'blog' %} aria-current="page"{% endif %}>Blog</a>
+      <a href="/about/"{% if page.section == 'about' %} aria-current="page"{% endif %}>Bio</a>
+    </nav>
+  </header>
+  <main id="main">{{ content }}</main>
+  <footer class="end" lang="en">
+    <span>© {{ site.time | date: '%Y' }} Qiyu Wu</span>
+    <span><a href="https://github.com/{{ site.github_username }}/{{ site.github_username }}.github.io">Source</a> · <a href="/feed.xml">RSS</a> · Design inspired by <a href="https://www.vincentsitzmann.com/">Vincent Sitzmann</a></span>
+  </footer>
+</body>
 </html>
